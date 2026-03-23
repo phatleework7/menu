@@ -11,7 +11,10 @@ import {
 import { useMemo, useState } from "react";
 
 function getDrinkLabel(drink: Drink, lang: Lang) {
-  return drink.name[lang];
+  // Safety fallback to avoid runtime crashes if lang/localization data is missing.
+  const name = drink.name;
+  if (!name) return drink.id;
+  return name[lang] ?? name.en ?? name.vi ?? drink.id;
 }
 
 export default function DrinkCheckboxList({
@@ -101,12 +104,15 @@ export default function DrinkCheckboxList({
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
                           src={drink.imageUrl}
-                          alt={drink.name[lang]}
+                          alt={getDrinkLabel(drink, lang)}
                           className="h-full w-full object-cover"
                         />
                       ) : (
                         <span className="font-semibold">
-                          {getDrinkLabel(drink, lang).slice(0, 1).toUpperCase()}
+                          {(() => {
+                            const label = getDrinkLabel(drink, lang);
+                            return label ? label.slice(0, 1).toUpperCase() : "?";
+                          })()}
                         </span>
                       )}
                     </div>

@@ -1,4 +1,4 @@
-const CACHE_NAME = "tuv-menu-pwa-v1";
+const CACHE_NAME = "tuv-menu-pwa-v2";
 const CORE_ASSETS = ["/", "/favicon.ico", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
@@ -19,6 +19,10 @@ self.addEventListener("activate", (event) => {
         Promise.all(keys.map((k) => (k === CACHE_NAME ? null : caches.delete(k))))
       )
       .catch(() => {})
+      .then(() => {
+        // Claim control so updated SW applies immediately.
+        return self.clients.claim();
+      })
   );
 });
 
