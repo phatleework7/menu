@@ -1,0 +1,35 @@
+export default function Home() {
+  return (
+    <main className="min-h-dvh bg-slate-50 px-4 py-10">
+      <div className="mx-auto max-w-md">
+        <h1 className="text-2xl font-semibold text-slate-900">
+          TUV Rheinland | QR Drink Ordering
+        </h1>
+        <p className="mt-2 text-sm text-slate-600">
+          Guests scan a QR code to open the menu for a tour (session_id).
+          No login required. No prices displayed.
+        </p>
+
+        <div className="mt-6 grid grid-cols-1 gap-3">
+          <a
+            className="rounded-2xl bg-slate-900 px-5 py-4 text-center text-white font-semibold active:opacity-90"
+            href="/manager"
+          >
+            Manager dashboard
+          </a>
+          <a
+            className="rounded-2xl bg-white px-5 py-4 text-center text-slate-900 font-semibold border border-slate-200 active:opacity-90"
+            href="/menu"
+          >
+            Open ordering page
+          </a>
+        </div>
+
+        <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-4 text-xs text-slate-600">
+          Tip: The ordering page needs a <code>session_id</code> parameter (from
+          the QR code).
+        </div>
+      </div>
+    </main>
+  );
+}
