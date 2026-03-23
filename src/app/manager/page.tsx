@@ -66,14 +66,26 @@ export default function ManagerPage() {
       const res = await fetch(`/api/manager/sessions?${qs.toString()}`);
       if (!res.ok) {
         const data = await res.json().catch(() => null);
-        setError(data?.error ? String(data.error) : "Failed to load sessions.");
+        setError(
+          data?.error
+            ? String(data.error)
+            : lang === "vi"
+              ? "Không tải được sessions."
+              : "Failed to load sessions."
+        );
         return;
       }
 
       const data = (await res.json()) as { sessions: SessionSummary[] };
       setSessions(Array.isArray(data.sessions) ? data.sessions : []);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Error loading data.");
+      setError(
+        e instanceof Error
+          ? e.message
+          : lang === "vi"
+            ? "Lỗi khi tải dữ liệu."
+            : "Error loading data."
+      );
     } finally {
       setLoading(false);
     }
@@ -248,13 +260,17 @@ export default function ManagerPage() {
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <div className="text-xs font-semibold text-slate-500">Session ID</div>
+                        <div className="text-xs font-semibold text-slate-500">
+                          {lang === "vi" ? "Mã session" : "Session ID"}
+                        </div>
                         <div className="mt-1 font-mono text-sm font-semibold text-slate-900">
                           {formatSessionId(s.session_id)}
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className="text-xs text-slate-500">Total users</div>
+                        <div className="text-xs text-slate-500">
+                          {lang === "vi" ? "Tổng khách" : "Total users"}
+                        </div>
                         <div className="text-lg font-semibold text-slate-900">
                           {s.total_users}
                         </div>
@@ -265,7 +281,9 @@ export default function ManagerPage() {
                   {isOpen ? (
                     <div className="mt-3">
                       {itemsEntries.length === 0 ? (
-                        <div className="text-xs text-slate-500">No drinks yet.</div>
+                        <div className="text-xs text-slate-500">
+                          {lang === "vi" ? "Chưa có món nào." : "No drinks yet."}
+                        </div>
                       ) : (
                         <div className="grid grid-cols-2 gap-2">
                           {itemsEntries.slice(0, 10).map(([drinkId, count]) => (
@@ -285,7 +303,9 @@ export default function ManagerPage() {
                       )}
                       {itemsEntries.length > 10 ? (
                         <div className="mt-2 text-xs text-slate-500">
-                          +{itemsEntries.length - 10} other drink types
+                          {lang === "vi"
+                            ? `+${itemsEntries.length - 10} loại món khác`
+                            : `+${itemsEntries.length - 10} other drink types`}
                         </div>
                       ) : null}
                     </div>

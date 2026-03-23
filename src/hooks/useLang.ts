@@ -6,16 +6,16 @@ import type { Lang } from "@/lib/menu";
 const LANG_KEY = "tuv:lang";
 
 export function useLang() {
-  const [lang, setLang] = useState<Lang>("en");
-
-  useEffect(() => {
+  const [lang, setLang] = useState<Lang>(() => {
+    if (typeof window === "undefined") return "en";
     try {
       const stored = window.localStorage.getItem(LANG_KEY);
-      if (stored === "vi" || stored === "en") setLang(stored);
+      if (stored === "vi" || stored === "en") return stored;
     } catch {
       // ignore
     }
-  }, []);
+    return "en";
+  });
 
   useEffect(() => {
     try {
